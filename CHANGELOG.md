@@ -1,12 +1,28 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/bot-detection-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.2-alpha - 2026-12-11
+
+### Added
+
+- `Infrastructure\Abuse\AbuseReportingCounter`, a `RobotVerdictCounter` that wraps another and reports each robot
+  verdict to the common channel of abuse of phil/rate-limit-bundle as `bot_detection.robot_verdict`, its kind alone,
+  without the request: no address and no route.
+
+### Changed
+
+- The Node tests resolve `@hotwired/stimulus` to their stub with a synchronous hook given to `module.registerHooks()`,
+  on the loading thread, instead of `module.register()`, which Node deprecates (DEP0205).
+- Reporting to the common channel of abuse needs `phil/rate-limit-bundle` 0.3, the first version with `AbuseReporter`.
+
 ## 0.1.1-alpha - 2026-11-17
 
-The next version is 0.1.1-alpha: documentation only.
+Documentation only.
 
 ### Changed
 
